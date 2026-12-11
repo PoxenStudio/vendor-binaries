@@ -22,8 +22,8 @@ mybooks 桌面版安装包用到的第三方二进制镜像。只做**原样转�
 ## 用法
 
 ```bash
-bash publish.sh stage     # 下载到 assets/<tag>/ 并校验 sha256
-bash publish.sh publish   # 需要 gh，创建/更新 release 并上传资产
+bash publish.sh           # 下载校验后创建/更新 release 并上传（需 gh）
+bash publish.sh stage     # 只下载到 assets/<tag>/ 并校验 sha256
 ```
 
 `assets/` 已在 .gitignore 里，二进制不进 git 历史，只走 Release 资产。

@@ -2,8 +2,8 @@
 # mybooks 桌面版第三方组件镜像：下载校验 + 发布为 GitHub Release 资产。
 #
 # 用法：
-#   bash publish.sh stage     仅下载到 assets/<tag>/ 并校验 sha256
-#   bash publish.sh publish   下载校验后创建/更新 release 并上传
+#   bash publish.sh            下载校验后创建/更新 release 并上传（默认）
+#   bash publish.sh stage      仅下载到 assets/<tag>/ 并校验 sha256
 #
 # 资产名必须与上游一致，mybooks 的 desktop/installer/fetch_vendor.{ps1,py}
 # 按文件名匹配固定 sha256；升级版本时两边要同步改。
@@ -138,7 +138,7 @@ publish_release() {
   gh release upload "$tag" "$dir/SHA256SUMS.txt" --repo "$REPO" --clobber
 }
 
-cmd="${1:-stage}"
+cmd="${1:-publish}"
 case "$cmd" in
   stage|publish) ;;
   *) echo "用法：bash publish.sh [stage|publish]" >&2; exit 2 ;;
